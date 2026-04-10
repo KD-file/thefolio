@@ -1,7 +1,7 @@
 // frontend/src/pages/CreatePostPage.js
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+// Removed useAuth import since user is not used
 import API from "../api/axios";
 
 const CreatePostPage = () => {
@@ -11,7 +11,7 @@ const CreatePostPage = () => {
   const [imagePreview, setImagePreview] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { user } = useAuth();
+  // Removed: const { user } = useAuth();
   const navigate = useNavigate();
 
   const handleImageChange = (e) => {

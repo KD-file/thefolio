@@ -1,6 +1,6 @@
 // frontend/src/pages/RegisterPage.js
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom"; // Add Link back
+import { useNavigate, Link } from "react-router-dom";
 import API from "../api/axios";
 
 const RegisterPage = () => {
@@ -15,7 +15,7 @@ const RegisterPage = () => {
   });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
-  const [successMessage, setSuccessMessage] = useState(""); // Add success message state
+  const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
 
   const validate = () => {
@@ -49,8 +49,8 @@ const RegisterPage = () => {
       setSuccessMessage("");
 
       try {
-        // Send to backend
-        const { data } = await API.post("/auth/register", {
+        // Send to backend - removed unused 'data' variable
+        await API.post("/auth/register", {
           name: formData.fullName,
           email: formData.username,
           password: formData.password,
