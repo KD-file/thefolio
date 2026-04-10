@@ -10,16 +10,24 @@ const authRoutes = require("./routes/auth.routes");
 const postRoutes = require("./routes/post.routes");
 const commentRoutes = require("./routes/comment.routes");
 const adminRoutes = require("./routes/admin.routes");
-const contactRoutes = require("./routes/contact.routes"); // ADD THIS
+const contactRoutes = require("./routes/contact.routes");
 
-// Create express app
 const app = express();
 
 // Connect to MongoDB
 connectDB();
 
-// Middleware
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+// IMPORTANT: Update CORS for production - REPLACE with your actual Vercel URL
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000", // For local development
+      "https://thefolio-azure.vercel.app/", // REPLACE with your actual Vercel URL
+    ],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -35,7 +43,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/admin", adminRoutes);
-app.use("/api/contact", contactRoutes); // ADD THIS
+app.use("/api/contact", contactRoutes);
 
 // Test route
 app.get("/api/test", (req, res) => {
