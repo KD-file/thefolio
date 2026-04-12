@@ -73,8 +73,11 @@ const ProfilePage = () => {
     }
   };
 
+  // UPDATED: Use environment variable for profile picture URL
   const picSrc = user?.profilePic
-    ? `http://localhost:5000/uploads/${user.profilePic}`
+    ? `${
+        process.env.REACT_APP_BACKEND_URL || "http://localhost:5000"
+      }/uploads/${user.profilePic}`
     : "/assets/default-avatar.png";
 
   return (
