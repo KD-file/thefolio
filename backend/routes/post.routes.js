@@ -1,6 +1,6 @@
 // backend/routes/post.routes.js
 const express = require("express");
-const Post = require("../models/Post");
+const Post = require("../models/post");
 const { protect } = require("../middleware/auth.middleware");
 const { memberOrAdmin } = require("../middleware/role.middleware");
 const upload = require("../middleware/upload");

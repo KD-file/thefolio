@@ -1,7 +1,7 @@
 // backend/routes/admin.routes.js
 const express = require("express");
 const User = require("../models/User");
-const Post = require("../models/Post");
+const Post = require("../models/post");
 const { protect } = require("../middleware/auth.middleware");
 const { adminOnly } = require("../middleware/role.middleware");
 const router = express.Router();

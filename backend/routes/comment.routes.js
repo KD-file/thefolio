@@ -1,6 +1,6 @@
 // backend/routes/comment.routes.js
 const express = require("express");
-const Comment = require("../models/Comment");
+const Comment = require("../models/comment");
 const { protect } = require("../middleware/auth.middleware");
 const { memberOrAdmin } = require("../middleware/role.middleware");
 const router = express.Router();
