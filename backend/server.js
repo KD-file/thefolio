@@ -17,7 +17,7 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
-// UPDATED CORS - Allow your Vercel frontend and localhost
+// UPDATED CORS - Allow your Vercel frontend
 app.use(
   cors({
     origin: [
