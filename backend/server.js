@@ -17,12 +17,12 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
-// IMPORTANT: Update CORS for production - REPLACE with your actual Vercel URL
+// UPDATED CORS - Allow your Vercel frontend and localhost
 app.use(
   cors({
     origin: [
-      "http://localhost:3000", // For local development
-      "https://thefolio-azure.vercel.app/", // REPLACE with your actual Vercel URL
+      "http://localhost:3000",
+      "https://thefolio-azure.vercel.app", // Your Vercel URL
     ],
     credentials: true,
   })
